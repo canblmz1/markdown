@@ -16,6 +16,8 @@ See the [Contributing Guide](contributing.md) for details.
 
 ### Fixed
 
+* Fix text after an inline attribute list being moved when another `}` follows
+  on the same line, a regression in 3.6.0 (#XXXX).
 * Fix code spans after a run of backticks with no closing run of the same length
   in `BacktickInlineProcessor`, and no longer rescan the text for each such run
   (#1686).

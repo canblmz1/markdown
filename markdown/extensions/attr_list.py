@@ -177,7 +177,9 @@ class AttrListTreeprocessor(Treeprocessor):
                     m = self.INLINE_RE.match(elem.tail)
                     if m:
                         remainder = self.assign_attrs(elem, m.group(1))
-                        elem.tail = elem.tail[m.end():] + remainder
+                        # `remainder` starts at the `}` that really closes the list; keep what follows it.
+                        end = m.end(1) - len(remainder) + 1 if remainder else m.end()
+                        elem.tail = elem.tail[end:]
 
     def assign_attrs(self, elem: Element, attrs_string: str, *, strict: bool = False) -> str:
         """ Assign `attrs` to element.

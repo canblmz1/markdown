@@ -40,6 +40,18 @@ class TestAttrList(TestCase):
             '<p><em class="a">inline</em> } <em class="a">text</em>}</p>'
         )
 
+    def test_curly_list_in_text_after_inline(self):
+        self.assertMarkdownRenders(
+            'Set *x*{ .var } to {1, 2}',
+            '<p>Set <em class="var">x</em> to {1, 2}</p>'
+        )
+
+    def test_extra_curly_before_text_after_inline(self):
+        self.assertMarkdownRenders(
+            '*inline*{.a}} text',
+            '<p><em class="a">inline</em>} text</p>'
+        )
+
     def test_extra_eq_gets_ignored_inside_curly_inline(self):
         # Undesired behavior but kept for historic compatibility.
         self.assertMarkdownRenders(
