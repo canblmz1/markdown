@@ -16,6 +16,9 @@ See the [Contributing Guide](contributing.md) for details.
 
 ### Fixed
 
+* Fix abbreviations which start or end with a non-word character, such as
+  `C++` or `.NET`, so they match on their own and not inside other words
+  (#XXXX).
 * Fix code spans after a run of backticks with no closing run of the same length
   in `BacktickInlineProcessor`, and no longer rescan the text for each such run
   (#1686).

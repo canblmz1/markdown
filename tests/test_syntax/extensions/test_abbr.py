@@ -499,6 +499,42 @@ class TestAbbr(TestCase):
             )
         )
 
+    def test_abbr_non_word_edges(self):
+        self.assertMarkdownRenders(
+            self.dedent(
+                """
+                C++, C# and .NET.
+
+                *[C++]: C Plus Plus
+                *[C#]: C Sharp
+                *[.NET]: Dot Net
+                """
+            ),
+            self.dedent(
+                """
+                <p><abbr title="C Plus Plus">C++</abbr>, <abbr title="C Sharp">C#</abbr> """
+                + """and <abbr title="Dot Net">.NET</abbr>.</p>
+                """
+            )
+        )
+
+    def test_abbr_non_word_edges_partial_word(self):
+        self.assertMarkdownRenders(
+            self.dedent(
+                """
+                C++x and x.NET
+
+                *[C++]: C Plus Plus
+                *[.NET]: Dot Net
+                """
+            ),
+            self.dedent(
+                """
+                <p>C++x and x.NET</p>
+                """
+            )
+        )
+
     def test_abbr_after_bracket_line(self):
         self.assertMarkdownRenders(
             self.dedent(
